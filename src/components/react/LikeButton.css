@@ -1,0 +1,147 @@
+/* LikeButton Island Styles */
+
+.like-button-wrapper {
+  position: relative;
+  background: var(--color-bg);
+  border: 2px dashed var(--color-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.like-button-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.badge-idle {
+  background: #f59e0b;
+  color: white;
+}
+
+.like-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-bg-alt);
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.like-button:hover {
+  border-color: var(--color-secondary);
+  transform: translateY(-2px);
+}
+
+.like-button.liked {
+  background: linear-gradient(135deg, #ec4899, #ef4444);
+  color: white;
+  border-color: transparent;
+}
+
+.like-button.animating {
+  animation: heartbeat 0.6s ease;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(0.95); }
+  75% { transform: scale(1.05); }
+}
+
+.like-icon {
+  font-size: 1.5rem;
+  transition: transform 0.2s ease;
+}
+
+.like-button:hover .like-icon {
+  transform: scale(1.2);
+}
+
+.like-count {
+  font-size: 1.25rem;
+  font-weight: 700;
+  min-width: 2rem;
+  text-align: center;
+}
+
+.like-text {
+  font-size: 1rem;
+}
+
+.like-particles {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: particleFloat 0.6s ease-out forwards;
+  transform-origin: center;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0);
+}
+
+@keyframes particleFloat {
+  to {
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-60px);
+    opacity: 0;
+  }
+}
+
+.like-button-explanation {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.like-button-explanation p {
+  margin: 0;
+  margin-bottom: var(--space-sm);
+}
+
+.like-button-explanation p:last-child {
+  margin-bottom: 0;
+}
+
+.like-button-explanation strong {
+  color: var(--color-text);
+}
+
+.hydration-info {
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-light);
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .like-button-wrapper {
+    padding: var(--space-md);
+  }
+
+  .like-button-info {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .like-button {
+    padding: var(--space-sm) var(--space-md);
+  }
+}

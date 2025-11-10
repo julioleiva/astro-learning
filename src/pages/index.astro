@@ -1,0 +1,533 @@
+---
+/**
+ * Página Principal - Astro Islands Demo
+ * 
+ * Esta página demuestra cómo usar diferentes tipos de componentes:
+ * 
+ * COMPONENTES ESTÁTICOS (Astro):
+ * - Hero, Card, Footer → Sin JavaScript, ultra rápidos
+ * 
+ * ISLANDS INTERACTIVAS (React):
+ * - client:load → SearchBar, ThemeToggle (crítico, carga inmediata)
+ * - client:idle → LikeButton, ChatWidget (secundario, cuando pueda)
+ * - client:visible → Newsletter, ImageGallery (lazy, al verlos)
+ */
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Componentes Astro (estáticos)
+import Hero from '../components/astro/Hero.astro';
+import Card from '../components/astro/Card.astro';
+import Footer from '../components/astro/Footer.astro';
+
+// Islands React (interactivas)
+import SearchBar from '../components/react/SearchBar';
+import ThemeToggle from '../components/react/ThemeToggle';
+import LikeButton from '../components/react/LikeButton';
+import ChatWidget from '../components/react/ChatWidget';
+import Newsletter from '../components/react/Newsletter';
+import ImageGallery from '../components/react/ImageGallery';
+---
+
+<BaseLayout title="Astro Islands Demo">
+  <!-- Hero estático (sin JS) -->
+  <Hero />
+
+  <div class="container section">
+    <!-- 
+      ════════════════════════════════════════════════════════
+      SECCIÓN 1: client:load (Carga Inmediata)
+      ════════════════════════════════════════════════════════
+    -->
+    <section class="demo-section">
+      <h2 class="section-title">
+        <span class="section-badge green">client:load</span>
+        Carga Inmediata - Componentes Críticos
+      </h2>
+      <p class="section-description">
+        Estos componentes se cargan <strong>inmediatamente</strong> al abrir la página. 
+        Usa esta directiva para funcionalidad crítica que el usuario necesita de inmediato.
+      </p>
+
+      <!-- SearchBar: Funcionalidad crítica -->
+      <SearchBar client:load />
+
+      <!-- ThemeToggle: Accesibilidad crítica -->
+      <ThemeToggle client:load />
+    </section>
+
+    <!-- 
+      ════════════════════════════════════════════════════════
+      CONTENIDO ESTÁTICO (Componentes Astro)
+      ════════════════════════════════════════════════════════
+    -->
+    <section class="demo-section">
+      <h2 class="section-title">
+        <span class="section-badge gray">Estático</span>
+        Contenido sin JavaScript
+      </h2>
+      <p class="section-description">
+        Estos componentes son <strong>100% estáticos</strong> (HTML y CSS solamente). 
+        No tienen JavaScript en el cliente, lo que los hace increíblemente rápidos.
+      </p>
+
+      <div class="cards-grid">
+        <Card
+          icon="⚡"
+          title="Ultra Rápido"
+          description="Sin JavaScript = carga instantánea. Perfecto para contenido informativo."
+          tag="Astro"
+        />
+        <Card
+          icon="🎯"
+          title="SEO Friendly"
+          description="HTML puro que los motores de búsqueda pueden indexar fácilmente."
+          tag="Astro"
+        />
+        <Card
+          icon="📦"
+          title="Bundle Mínimo"
+          description="Componentes estáticos no agregan peso al bundle de JavaScript."
+          tag="Astro"
+        />
+      </div>
+    </section>
+
+    <!-- 
+      ════════════════════════════════════════════════════════
+      SECCIÓN 2: client:idle (Cuando el Navegador Pueda)
+      ════════════════════════════════════════════════════════
+    -->
+    <section class="demo-section">
+      <h2 class="section-title">
+        <span class="section-badge orange">client:idle</span>
+        Carga Diferida - Componentes Secundarios
+      </h2>
+      <p class="section-description">
+        Estos componentes se cargan <strong>cuando el navegador está desocupado</strong>. 
+        Perfecto para funcionalidad importante pero no urgente.
+      </p>
+
+      <!-- LikeButton: El usuario primero lee -->
+      <LikeButton client:idle />
+
+      <!-- ChatWidget: Soporte no urgente -->
+      <ChatWidget client:idle />
+    </section>
+
+    <!-- 
+      ════════════════════════════════════════════════════════
+      COMPARACIÓN DE PERFORMANCE
+      ════════════════════════════════════════════════════════
+    -->
+    <section class="demo-section performance-section">
+      <h2 class="section-title">
+        📊 Comparación de Performance
+      </h2>
+      <div class="comparison-grid">
+        <div class="comparison-card spa">
+          <h3>❌ SPA Tradicional</h3>
+          <div class="metric">
+            <span class="metric-value">~180KB</span>
+            <span class="metric-label">Initial JavaScript</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value">~1200ms</span>
+            <span class="metric-label">Time to Interactive</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value">75</span>
+            <span class="metric-label">Lighthouse Score</span>
+          </div>
+        </div>
+
+        <div class="comparison-card astro">
+          <h3>✅ Astro Islands</h3>
+          <div class="metric">
+            <span class="metric-value">~28KB</span>
+            <span class="metric-label">Initial JavaScript</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value">~300ms</span>
+            <span class="metric-label">Time to Interactive</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value">98</span>
+            <span class="metric-label">Lighthouse Score</span>
+          </div>
+        </div>
+      </div>
+      <p class="performance-note">
+        🚀 <strong>6.4x más rápido</strong> con Astro Islands Architecture
+      </p>
+    </section>
+
+    <!-- 
+      ════════════════════════════════════════════════════════
+      SECCIÓN 3: client:visible (Lazy Load al Verlo)
+      ════════════════════════════════════════════════════════
+    -->
+    <section class="demo-section">
+      <h2 class="section-title">
+        <span class="section-badge purple">client:visible</span>
+        Lazy Load - Solo al Hacer Scroll
+      </h2>
+      <p class="section-description">
+        Estos componentes se cargan <strong>solo cuando entran en el viewport</strong>. 
+        Perfecto para contenido "below the fold" que no todos los usuarios ven.
+      </p>
+
+      <!-- ImageGallery: Contenido pesado -->
+      <ImageGallery client:visible />
+
+      <!-- Newsletter: Al final de la página -->
+      <Newsletter client:visible />
+    </section>
+
+    <!-- 
+      ════════════════════════════════════════════════════════
+      GUÍA RÁPIDA
+      ════════════════════════════════════════════════════════
+    -->
+    <section class="demo-section guide-section">
+      <h2 class="section-title">
+        📚 Guía Rápida: ¿Cuándo usar cada directiva?
+      </h2>
+      
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>🟢 client:load</h3>
+          <p><strong>Usa para:</strong></p>
+          <ul>
+            <li>Navegación principal</li>
+            <li>Búsquedas</li>
+            <li>Funcionalidad crítica</li>
+            <li>Componentes above the fold</li>
+          </ul>
+          <p class="guide-example">
+            Ejemplo: <code>SearchBar</code>, <code>ThemeToggle</code>
+          </p>
+        </div>
+
+        <div class="guide-card">
+          <h3>🟡 client:idle</h3>
+          <p><strong>Usa para:</strong></p>
+          <ul>
+            <li>Chat widgets</li>
+            <li>Analytics</li>
+            <li>Funcionalidad secundaria</li>
+            <li>Componentes importantes pero no urgentes</li>
+          </ul>
+          <p class="guide-example">
+            Ejemplo: <code>LikeButton</code>, <code>ChatWidget</code>
+          </p>
+        </div>
+
+        <div class="guide-card">
+          <h3>🟣 client:visible</h3>
+          <p><strong>Usa para:</strong></p>
+          <ul>
+            <li>Galerías de imágenes</li>
+            <li>Formularios de suscripción</li>
+            <li>Comentarios</li>
+            <li>Contenido below the fold</li>
+          </ul>
+          <p class="guide-example">
+            Ejemplo: <code>Newsletter</code>, <code>ImageGallery</code>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 
+      ════════════════════════════════════════════════════════
+      RECURSOS ADICIONALES
+      ════════════════════════════════════════════════════════
+    -->
+    <section class="demo-section resources-section">
+      <h2 class="section-title">
+        🎓 Recursos para Aprender Más
+      </h2>
+      
+      <div class="resources-grid">
+        <a href="https://docs.astro.build" target="_blank" class="resource-link">
+          <span class="resource-icon">📖</span>
+          <div>
+            <h4>Documentación de Astro</h4>
+            <p>Guías completas y referencia de API</p>
+          </div>
+        </a>
+
+        <a href="https://docs.astro.build/en/concepts/islands/" target="_blank" class="resource-link">
+          <span class="resource-icon">🏝️</span>
+          <div>
+            <h4>Islands Architecture</h4>
+            <p>Explicación profunda del concepto</p>
+          </div>
+        </a>
+
+        <a href="https://astro.build/themes/" target="_blank" class="resource-link">
+          <span class="resource-icon">🎨</span>
+          <div>
+            <h4>Themes & Templates</h4>
+            <p>Plantillas para empezar rápido</p>
+          </div>
+        </a>
+
+        <a href="https://github.com/withastro/astro" target="_blank" class="resource-link">
+          <span class="resource-icon">💻</span>
+          <div>
+            <h4>GitHub Repository</h4>
+            <p>Código fuente y contribuciones</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer estático (sin JS) -->
+  <Footer />
+</BaseLayout>
+
+<style>
+  /* Secciones */
+  .demo-section {
+    margin-bottom: var(--space-xl);
+    padding: var(--space-xl) 0;
+  }
+
+  .demo-section:not(:last-child) {
+    border-bottom: 2px dashed var(--color-border);
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+    font-size: 2rem;
+    color: var(--color-text);
+  }
+
+  .section-badge {
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: white;
+  }
+
+  .section-badge.green {
+    background: #10b981;
+  }
+
+  .section-badge.orange {
+    background: #f59e0b;
+  }
+
+  .section-badge.purple {
+    background: #8b5cf6;
+  }
+
+  .section-badge.gray {
+    background: #6b7280;
+  }
+
+  .section-description {
+    font-size: 1.125rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--space-xl);
+    line-height: 1.6;
+  }
+
+  /* Grid de Cards */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-lg);
+  }
+
+  /* Performance Section */
+  .performance-section {
+    background: var(--color-bg-alt);
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    margin: var(--space-xl) 0;
+  }
+
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+  }
+
+  .comparison-card {
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    text-align: center;
+  }
+
+  .comparison-card.spa {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+  }
+
+  .comparison-card.astro {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+  }
+
+  .comparison-card h3 {
+    margin-bottom: var(--space-lg);
+    font-size: 1.5rem;
+  }
+
+  .metric {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .metric:last-child {
+    border-bottom: none;
+  }
+
+  .metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
+  }
+
+  .metric-label {
+    font-size: 0.875rem;
+    opacity: 0.9;
+  }
+
+  .performance-note {
+    text-align: center;
+    font-size: 1.25rem;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  /* Guide Section */
+  .guide-section {
+    background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .guide-card {
+    background: white;
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+  }
+
+  .guide-card h3 {
+    color: var(--color-text);
+    margin-bottom: var(--space-md);
+  }
+
+  .guide-card ul {
+    margin: var(--space-sm) 0;
+    padding-left: var(--space-lg);
+  }
+
+  .guide-card li {
+    margin-bottom: var(--space-xs);
+    color: var(--color-text-light);
+  }
+
+  .guide-example {
+    margin-top: var(--space-md);
+    padding: var(--space-sm);
+    background: var(--color-bg-alt);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+  }
+
+  .guide-example code {
+    background: var(--color-primary);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+  }
+
+  /* Resources Section */
+  .resources-section {
+    background: var(--color-bg);
+  }
+
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-md);
+  }
+
+  .resource-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .resource-link:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-primary);
+  }
+
+  .resource-icon {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+  }
+
+  .resource-link h4 {
+    margin: 0 0 var(--space-xs);
+    color: var(--color-text);
+    font-size: 1.125rem;
+  }
+
+  .resource-link p {
+    margin: 0;
+    color: var(--color-text-light);
+    font-size: 0.875rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .section-title {
+      flex-direction: column;
+      align-items: flex-start;
+      font-size: 1.5rem;
+    }
+
+    .comparison-grid,
+    .guide-grid,
+    .resources-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .performance-section,
+    .guide-section {
+      padding: var(--space-lg);
+    }
+  }
+</style>

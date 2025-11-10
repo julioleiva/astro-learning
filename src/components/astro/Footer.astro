@@ -1,0 +1,110 @@
+---
+/**
+ * Footer Component
+ * 
+ * ✅ Componente ESTÁTICO (Astro)
+ * - Pie de página sin JavaScript
+ * - Solo HTML y CSS
+ */
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>🏝️ Astro Islands Demo</h4>
+        <p>Proyecto educativo para aprender Islands Architecture</p>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="https://docs.astro.build" target="_blank">Documentación Astro</a></li>
+          <li><a href="https://docs.astro.build/en/concepts/islands/" target="_blank">Islands Architecture</a></li>
+          <li><a href="https://github.com" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Componentes</h4>
+        <ul>
+          <li>✅ Hero (Estático)</li>
+          <li>✅ Cards (Estáticas)</li>
+          <li>🏝️ SearchBar (Island)</li>
+          <li>🏝️ ThemeToggle (Island)</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>
+        Hecho con ❤️ para enseñar Astro 
+        | 
+        <a href="https://astro.build" target="_blank">Astro {Astro.generator}</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-xl) 0 var(--space-md);
+    margin-top: var(--space-xl);
+  }
+  
+  .footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-xl);
+    margin-bottom: var(--space-xl);
+  }
+  
+  .footer-section h4 {
+    color: var(--color-text);
+    margin-bottom: var(--space-md);
+    font-size: 1.125rem;
+  }
+  
+  .footer-section p {
+    color: var(--color-text-light);
+    margin: 0;
+  }
+  
+  .footer-section ul {
+    list-style: none;
+  }
+  
+  .footer-section li {
+    margin-bottom: var(--space-xs);
+  }
+  
+  .footer-section a {
+    color: var(--color-text-light);
+    transition: color 0.2s ease;
+  }
+  
+  .footer-section a:hover {
+    color: var(--color-primary);
+  }
+  
+  .footer-bottom {
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+  }
+  
+  .footer-bottom p {
+    color: var(--color-text-light);
+    font-size: 0.875rem;
+    margin: 0;
+  }
+  
+  @media (max-width: 768px) {
+    .footer-content {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+  }
+</style>

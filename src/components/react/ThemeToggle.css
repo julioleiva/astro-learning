@@ -1,0 +1,114 @@
+/* ThemeToggle Island Styles */
+
+.theme-toggle-wrapper {
+  background: var(--color-bg);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.theme-toggle-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.theme-toggle-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-toggle-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.theme-toggle-button:active {
+  transform: translateY(0);
+}
+
+.theme-icon {
+  font-size: 1.5rem;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.theme-text {
+  font-size: 1rem;
+}
+
+.theme-toggle-skeleton {
+  width: 100%;
+  height: 48px;
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-md);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.theme-toggle-explanation {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.theme-toggle-explanation p {
+  margin: 0;
+  margin-bottom: var(--space-sm);
+}
+
+.theme-toggle-explanation p:last-child {
+  margin-bottom: 0;
+}
+
+.theme-toggle-explanation strong {
+  color: var(--color-text);
+}
+
+.theme-current {
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-light);
+}
+
+@media (max-width: 768px) {
+  .theme-toggle-wrapper {
+    padding: var(--space-md);
+  }
+
+  .theme-toggle-info {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

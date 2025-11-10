@@ -1,0 +1,131 @@
+---
+/**
+ * Hero Component
+ * 
+ * ✅ Componente ESTÁTICO (Astro)
+ * - Sin JavaScript en el cliente
+ * - Solo HTML y CSS
+ * - Ultra rápido de cargar
+ * 
+ * Este es el banner principal de la página.
+ * Como no necesita interactividad, lo hacemos en Astro puro.
+ */
+---
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-badge">🏝️ Astro Islands Architecture</span>
+      <h1 class="hero-title">
+        Demo Educativo de 
+        <span class="gradient-text">Islands</span>
+      </h1>
+      <p class="hero-description">
+        Aprende cómo Astro optimiza tu sitio cargando JavaScript 
+        <strong>solo donde lo necesitas</strong>. 
+        Este componente es 100% estático (sin JS).
+      </p>
+      
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-value">⚡ 98</div>
+          <div class="stat-label">Lighthouse Score</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">📦 28KB</div>
+          <div class="stat-label">Initial JS</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">🚀 300ms</div>
+          <div class="stat-label">Time to Interactive</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: var(--space-xl) 0;
+    text-align: center;
+  }
+  
+  .hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .hero-badge {
+    display: inline-block;
+    padding: var(--space-xs) var(--space-md);
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: var(--space-md);
+  }
+  
+  .hero-title {
+    font-size: 3rem;
+    margin-bottom: var(--space-md);
+    line-height: 1.2;
+  }
+  
+  .gradient-text {
+    background: linear-gradient(135deg, #ffffff 0%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .hero-description {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: var(--space-xl);
+    line-height: 1.6;
+  }
+  
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+  }
+  
+  .stat {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
+  }
+  
+  .stat-label {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.8);
+  }
+  
+  @media (max-width: 768px) {
+    .hero-title {
+      font-size: 2rem;
+    }
+    
+    .hero-description {
+      font-size: 1rem;
+    }
+    
+    .hero-stats {
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+  }
+</style>
